@@ -1,982 +1,416 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yai Mark Anyar · Professional Portfolio</title>
-    <!-- Bootstrap 5 + Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Naomi, will you be my girlfriend? 💖</title>
+    <!-- Font Awesome for cute icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
         }
 
         body {
-            background: linear-gradient(145deg, #f0f5fa 0%, #e2eaf2 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 2rem 1rem;
+            background: linear-gradient(145deg, #ffe6f0 0%, #ffb6c9 100%);
+            padding: 1.5rem;
+            margin: 0;
         }
 
-        .portfolio {
-            max-width: 1280px;
+        .card {
+            max-width: 600px;
             width: 100%;
-            background: rgba(255, 255, 255, 0.78);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-radius: 3.8rem;
-            padding: 2.8rem 3rem;
-            box-shadow: 0 40px 70px rgba(0, 20, 40, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.6);
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            animation: fadeIn 0.8s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 768px) {
-            .portfolio {
-                padding: 1.8rem 1.2rem;
-                border-radius: 2.4rem;
-            }
-        }
-
-        .header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2.2rem;
-            border-bottom: 2px dashed rgba(0, 40, 80, 0.12);
-            padding-bottom: 1.5rem;
-        }
-
-        .name-title h1 {
-            font-size: 2.9rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            color: #0a2a42;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            flex-wrap: wrap;
-        }
-
-        .name-title h1 i {
-            color: #1a6f9f;
-            font-size: 2.7rem;
-            animation: pulseGlow 2.8s infinite;
-        }
-
-        .badge-grad {
-            background: #1a4a6b;
-            padding: 0.3rem 1.4rem;
-            border-radius: 40px;
-            color: white;
-            font-size: 0.95rem;
-            font-weight: 500;
-            letter-spacing: 0.3px;
-            display: inline-block;
-            margin-top: 0.2rem;
-            box-shadow: 0 4px 12px rgba(20, 80, 130, 0.25);
-            animation: shimmer 3s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { box-shadow: 0 4px 12px rgba(20, 80, 130, 0.25); }
-            50% { box-shadow: 0 4px 24px rgba(20, 80, 130, 0.45); }
-            100% { box-shadow: 0 4px 12px rgba(20, 80, 130, 0.25); }
-        }
-
-        .contact-flash {
-            display: flex;
-            gap: 1.8rem;
-            flex-wrap: wrap;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.45);
-            padding: 0.4rem 2rem 0.4rem 1.4rem;
-            border-radius: 60px;
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(255,255,255,0.5);
-        }
-
-        .contact-flash a {
-            color: #1f4b6e;
-            text-decoration: none;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: 0.2s;
-            font-size: 1rem;
-            position: relative;
-        }
-
-        .contact-flash a i {
-            font-size: 1.5rem;
-            transition: 0.2s;
-            color: #1a6f9f;
-        }
-
-        .contact-flash a:hover {
-            color: #003057;
-            transform: scale(1.03);
-        }
-
-        .contact-flash a:hover i {
-            animation: shake 0.4s ease;
-        }
-
-        .greeting-badge {
-            background: #dceaf5;
-            border-radius: 60px;
-            padding: 0.25rem 1.3rem;
-            font-weight: 500;
-            color: #003057;
-            font-size: 0.9rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            animation: pulse 1.8s infinite;
-        }
-
-        .greeting-badge i {
-            animation: none;
-        }
-
-        .card-custom {
-            background: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 245, 248, 0.75);
             backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-radius: 2.4rem;
-            padding: 1.8rem 2rem;
-            box-shadow: 0 8px 24px rgba(0, 30, 60, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.7);
-            transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            height: 100%;
-        }
-
-        .card-custom:hover {
-            transform: translateY(-8px) scale(1.01);
-            background: rgba(255, 255, 255, 0.8);
-            box-shadow: 0 20px 50px rgba(0, 40, 70, 0.15);
-        }
-
-        .card-title {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #0b2b44;
-            display: flex;
-            align-items: center;
-            gap: 0.7rem;
-            margin-bottom: 1.2rem;
-            letter-spacing: -0.2px;
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-            padding-bottom: 0.6rem;
-        }
-
-        .card-title i {
-            color: #1f7aa8;
-            font-size: 1.7rem;
-            animation: float 3s infinite ease-in-out;
-        }
-
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.7rem 0.9rem;
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .skill-list li {
-            background: rgba(26, 74, 107, 0.07);
-            padding: 0.4rem 1.2rem;
-            border-radius: 40px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: #124062;
-            border: 1px solid rgba(255,255,255,0.4);
-            backdrop-filter: blur(2px);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: 0.3s;
-            animation: skillPop 0.5s ease-out both;
-        }
-
-        .skill-list li:nth-child(1) { animation-delay: 0.05s; }
-        .skill-list li:nth-child(2) { animation-delay: 0.1s; }
-        .skill-list li:nth-child(3) { animation-delay: 0.15s; }
-        .skill-list li:nth-child(4) { animation-delay: 0.2s; }
-        .skill-list li:nth-child(5) { animation-delay: 0.25s; }
-        .skill-list li:nth-child(6) { animation-delay: 0.3s; }
-        .skill-list li:nth-child(7) { animation-delay: 0.35s; }
-        .skill-list li:nth-child(8) { animation-delay: 0.4s; }
-
-        @keyframes skillPop {
-            from { opacity: 0; transform: scale(0.8) translateY(10px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        .skill-list li i {
-            color: #1a6a94;
-            font-size: 1.1rem;
-            animation: iconPop 2.4s infinite;
-        }
-
-        .detail-line {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            margin: 0.6rem 0;
-            color: #1a334a;
-            font-size: 0.98rem;
-            flex-wrap: wrap;
-        }
-
-        .detail-line i {
-            width: 1.8rem;
+            border-radius: 48px 48px 48px 48px;
+            box-shadow: 0 30px 50px rgba(190, 60, 90, 0.25), 0 10px 20px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem 2rem 3rem;
             text-align: center;
-            color: #1f6f9f;
-            font-size: 1.2rem;
-            animation: pulse 2.2s infinite;
+            transition: all 0.2s ease;
+            border: 2px solid rgba(255, 255, 255, 0.4);
         }
 
-        .highlight {
-            background: rgba(0, 70, 120, 0.06);
-            border-radius: 20px;
-            padding: 0.1rem 0.8rem;
-            font-weight: 600;
-            color: #004072;
-        }
-
-        .footer-note {
-            margin-top: 2rem;
-            text-align: right;
-            font-size: 0.9rem;
-            color: #3c5f7a;
-            border-top: 1px solid rgba(0,0,0,0.05);
-            padding-top: 1.2rem;
+        .profile {
             display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
+            flex-direction: column;
             align-items: center;
+            margin-bottom: 1.5rem;
         }
 
-        .footer-note i {
-            animation: spinSlow 6s infinite linear;
-            color: #1f6f9f;
+        .avatar {
+            background: #ff8da1;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4.2rem;
+            color: white;
+            box-shadow: 0 12px 18px rgba(200, 50, 80, 0.3);
+            margin-bottom: 0.8rem;
+            border: 4px solid #ffffffcc;
+            transition: 0.2s;
         }
 
-        /* project cards */
-        .project-card {
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(6px);
-            border-radius: 1.8rem;
-            padding: 1.5rem 1.8rem;
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            animation: slideUp 0.6s ease-out both;
-            user-select: none;
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #a1324b;
+            letter-spacing: -0.5px;
+            text-shadow: 0 4px 12px rgba(255, 160, 180, 0.5);
+            margin-bottom: 0.2rem;
         }
 
-        .project-card:nth-child(1) { animation-delay: 0.1s; }
-        .project-card:nth-child(2) { animation-delay: 0.2s; }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
+        .sub {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #7a3b4a;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 0.3rem 1.6rem;
+            border-radius: 40px;
+            display: inline-block;
+            backdrop-filter: blur(4px);
+            margin-top: 0.25rem;
         }
 
-        .project-card:hover {
-            transform: translateY(-8px) scale(1.02);
-            background: rgba(255, 255, 255, 0.9);
-            box-shadow: 0 20px 50px rgba(0, 40, 70, 0.18);
-            border-color: #1a6f9f;
-        }
-
-        .project-card:active {
-            transform: scale(0.96);
-            transition: 0.08s ease;
-        }
-
-        .project-card .project-icon {
-            font-size: 2.8rem;
-            color: #1a6f9f;
-            animation: float 3s infinite ease-in-out;
+        .question {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #451f2b;
+            margin: 1.2rem 0 0.5rem;
+            background: linear-gradient(135deg, #b3415b, #d65f7a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
             display: inline-block;
         }
 
-        .project-card .project-link {
-            text-decoration: none;
-            color: #0a2a42;
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            margin: 2.5rem 0 1.8rem;
+        }
+
+        .btn {
+            border: none;
+            padding: 1rem 2.2rem;
+            font-size: 1.8rem;
             font-weight: 600;
-            font-size: 1.1rem;
+            border-radius: 80px;
+            cursor: pointer;
+            transition: all 0.25s ease;
             display: inline-flex;
             align-items: center;
-            gap: 0.6rem;
-            transition: 0.3s;
+            gap: 12px;
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.08);
+            letter-spacing: 0.5px;
+            background: white;
+            color: #222;
+            border: 2px solid rgba(255, 255, 255, 0.2);
         }
 
-        .project-card .project-link:hover {
-            color: #1a6f9f;
-        }
-
-        .project-card .project-link i {
-            transition: 0.3s;
-            font-size: 1.2rem;
-        }
-
-        .project-card .project-link:hover i {
-            transform: translateX(6px) scale(1.1);
-            color: #1a6f9f;
-        }
-
-        .project-card .badge-project {
-            background: rgba(26, 111, 159, 0.12);
-            padding: 0.2rem 1rem;
-            border-radius: 30px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: #1a4a6b;
-            border: 1px solid rgba(26, 111, 159, 0.15);
-            animation: pulse 2.5s infinite;
-        }
-
-        .project-card .project-desc {
-            font-size: 0.9rem;
-            color: #2c4e6a;
-            margin-top: 0.3rem;
-        }
-
-        /* Ripple effect */
-        .project-card .ripple-effect {
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(26, 111, 159, 0.3);
-            transform: scale(0);
-            animation: rippleAnim 0.7s ease-out forwards;
-            pointer-events: none;
-        }
-
-        @keyframes rippleAnim {
-            to {
-                transform: scale(4);
-                opacity: 0;
-            }
-        }
-
-        /* Click flash effect */
-        .project-card.click-flash {
-            animation: clickFlash 0.3s ease;
-        }
-
-        @keyframes clickFlash {
-            0% { box-shadow: 0 0 0 0 rgba(26, 111, 159, 0.4); }
-            50% { box-shadow: 0 0 30px 10px rgba(26, 111, 159, 0.2); }
-            100% { box-shadow: 0 0 0 0 rgba(26, 111, 159, 0); }
-        }
-
-        /* Profile photo - centered */
-        .profile-photo {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            object-fit: cover;
-            object-position: 50% 20%;
-            border: 4px solid rgba(26, 111, 159, 0.3);
-            display: block;
-            margin: 0 auto 1rem auto;
-            transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-            cursor: pointer;
-            background: #e8f0f8;
-        }
-
-        .profile-photo:hover {
-            transform: scale(1.05);
-            border-color: #1a6f9f;
-            box-shadow: 0 12px 35px rgba(26, 111, 159, 0.25);
-        }
-
-        /* Hidden file input */
-        .photo-input {
-            display: none;
-        }
-
-        /* animations */
-        @keyframes pulseGlow {
-            0% { text-shadow: 0 0 0 rgba(30, 110, 160, 0.2); }
-            50% { text-shadow: 0 0 24px rgba(30, 110, 160, 0.5); }
-            100% { text-shadow: 0 0 0 rgba(30, 110, 160, 0.2); }
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-7px); }
-            100% { transform: translateY(0px); }
-        }
-
-        @keyframes shake {
-            0% { transform: rotate(0); }
-            25% { transform: rotate(14deg); }
-            50% { transform: rotate(-8deg); }
-            75% { transform: rotate(6deg); }
-            100% { transform: rotate(0); }
-        }
-
-        @keyframes iconPop {
-            0% { transform: scale(0.95); opacity: 0.7; }
-            50% { transform: scale(1.25); opacity: 1; }
-            100% { transform: scale(0.95); opacity: 0.7; }
-        }
-
-        @keyframes pulse {
-            0% { opacity: 0.7; transform: scale(0.98); }
-            50% { opacity: 1; transform: scale(1.08); }
-            100% { opacity: 0.7; transform: scale(0.98); }
-        }
-
-        @keyframes spinSlow {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .badge-outline {
-            background: rgba(0, 40, 70, 0.04);
-            border-radius: 40px;
-            padding: 0.2rem 1.2rem;
-            border: 1px solid rgba(0,0,0,0.03);
-            transition: 0.3s;
-        }
-
-        .badge-outline:hover {
-            background: rgba(0, 40, 70, 0.08);
-            transform: scale(1.05);
-        }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.2rem;
-        }
-
-        @media (max-width: 600px) {
-            .project-grid {
-                grid-template-columns: 1fr;
-            }
-            .profile-photo {
-                width: 110px;
-                height: 110px;
-            }
-        }
-
-        .reference-item {
-            background: rgba(0, 40, 70, 0.03);
-            padding: 0.4rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            border-left: 3px solid #1a6f9f;
-            transition: 0.3s;
-        }
-
-        .reference-item:hover {
-            background: rgba(0, 40, 70, 0.06);
-            transform: translateX(5px);
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #1a6f9f, #2a9fd8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .status-dot {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #1a7f4a;
-            animation: pulse 1.5s infinite;
-            margin-right: 6px;
-        }
-
-        .work-item {
-            transition: 0.3s;
-        }
-
-        .work-item:hover {
-            transform: scale(1.02);
-            background: rgba(0, 40, 70, 0.06) !important;
-        }
-
-        .click-effect:active {
-            transform: scale(0.95);
-        }
-
-        /* Notification toast for photo upload */
-        .upload-toast {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: rgba(26, 111, 159, 0.95);
+        .btn-yes {
+            background: #ff6b8a;
             color: white;
-            padding: 12px 24px;
-            border-radius: 50px;
+            border: 2px solid #ff8fa8;
+            box-shadow: 0 10px 0 #b33b56, 0 8px 20px rgba(255, 60, 100, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-yes:hover {
+            background: #ff577a;
+            transform: scale(1.04) translateY(-4px);
+            box-shadow: 0 12px 0 #a1324b, 0 12px 28px rgba(255, 40, 80, 0.5);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.96) translateY(4px);
+            box-shadow: 0 4px 0 #a1324b;
+        }
+
+        .btn-no {
+            background: #e6e6f0;
+            color: #3a2a30;
+            border: 2px solid #d0c8cc;
+            box-shadow: 0 8px 0 #b0a8ae;
+            position: relative;
+            transition: 0.2s;
+        }
+
+        .btn-no:hover {
+            background: #d5d0da;
+            transform: scale(0.96);
+        }
+
+        .btn-no:active {
+            transform: scale(0.90);
+        }
+
+        .btn i {
+            font-size: 1.8rem;
+        }
+
+        /* secret silent message area (hidden) */
+        .silent-area {
+            margin-top: 1.8rem;
+            font-size: 0.85rem;
+            color: #972f4a;
+            background: rgba(255, 220, 230, 0.6);
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            display: inline-block;
+            backdrop-filter: blur(4px);
+            border: 1px solid #ffb7c9;
+            opacity: 0.85;
+        }
+
+        .silent-area i {
+            margin-right: 6px;
+            color: #b33b56;
+        }
+
+        /* fun no-move effect (for no button) */
+        .no-move {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* small footer */
+        .footnote {
+            margin-top: 2.2rem;
+            color: #6f3e4b;
+            opacity: 0.6;
             font-size: 0.9rem;
-            font-weight: 500;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
-            transform: translateY(100px);
-            opacity: 0;
-            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-            z-index: 999;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.2);
-            pointer-events: none;
+            letter-spacing: 0.5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            padding-top: 1.5rem;
         }
 
-        .upload-toast.show {
-            transform: translateY(0);
-            opacity: 1;
+        .footnote i {
+            margin: 0 4px;
         }
 
-        .upload-toast i {
-            margin-right: 10px;
-            animation: pulse 1.5s infinite;
-        }
-
-        /* photo wrapper - centered */
-        .photo-wrapper {
-            text-align: center;
-            margin-bottom: 0.5rem;
-        }
-        
-        .photo-wrapper .profile-photo {
-            margin: 0 auto 0.5rem auto;
-        }
-
-        /* Hide permanent badge and lock from frontend */
-        .permanent-badge,
-        .lock-icon,
-        .upload-hint {
-            display: none !important;
+        @media (max-width: 480px) {
+            .card {
+                padding: 2rem 1.2rem;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .question {
+                font-size: 1.8rem;
+            }
+            .btn {
+                font-size: 1.4rem;
+                padding: 0.8rem 1.6rem;
+            }
+            .buttons {
+                gap: 1.2rem;
+            }
         }
     </style>
 </head>
 <body>
-<div class="portfolio">
 
-    <!-- header -->
-    <div class="header">
-        <div class="name-title">
-            <h1>
-                <i class="fas fa-code"></i>
-                Yai Mark Anyar
-                <span style="font-size: 1rem; font-weight: 400; margin-left: 0.5rem; color: #1f5a7a;">
-                    <i class="bi bi-mortarboard-fill" style="animation: float 2.4s infinite;"></i> BSc ACS
-                </span>
-            </h1>
-            <div class="badge-grad">
-                <i class="bi bi-calendar-event-fill" style="margin-right: 6px;"></i> 2026 · Daystar University
-            </div>
+<div class="card" id="mainCard">
+    <div class="profile">
+        <div class="avatar">
+            <i class="fas fa-heart" style="font-size: 3.8rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));"></i>
         </div>
-        <div class="contact-flash">
-            <a href="mailto:yaimark605@gmail.com"><i class="bi bi-envelope-fill"></i> yaimark605@gmail.com</a>
-            <a href="tel:0119795490"><i class="bi bi-telephone-fill"></i> 0119795490</a>
-            <span class="greeting-badge"><i class="bi bi-hand-thumbs-up-fill"></i> open to opportunities</span>
-        </div>
+        <h1>Naomi <span style="font-weight: 300; font-size: 2rem;">✨</span></h1>
+        <span class="sub"><i class="fas fa-crown" style="margin-right: 6px;"></i> my favourite person</span>
     </div>
 
-    <!-- main 2-col grid -->
-    <div class="row g-4">
-        <!-- LEFT: Profile + Photo -->
-        <div class="col-md-6">
-            <div class="card-custom">
-                <div class="card-title">
-                    <i class="bi bi-person-circle"></i> profile
-                </div>
-
-                <!-- Profile Photo - centered, no visible lock indicators -->
-                <div class="photo-wrapper">
-                    <img 
-                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%231a6f9f'/%3E%3Ccircle cx='200' cy='140' r='80' fill='%23ffffff' opacity='0.2'/%3E%3Ctext x='200' y='180' text-anchor='middle' font-size='72' fill='%23ffffff' font-weight='bold' font-family='Segoe UI'%3EYA%3C/text%3E%3Ctext x='200' y='250' text-anchor='middle' font-size='28' fill='%23ffffff' opacity='0.9' font-family='Segoe UI'%3EMark Anyar%3C/text%3E%3Ctext x='200' y='290' text-anchor='middle' font-size='18' fill='%23d4e8f5' opacity='0.8' font-family='Segoe UI'%3E★ ICT Diploma ★%3C/text%3E%3C/svg%3E"
-                        alt="Yai Mark Anyar"
-                        class="profile-photo"
-                        id="profilePhoto"
-                        onclick="handlePhotoClick(event)"
-                        title="Click to upload your photo"
-                    />
-                    <input type="file" id="photoInput" class="photo-input" accept="image/*" onchange="loadPhoto(event)" />
-                </div>
-
-                <p style="margin-bottom: 0.8rem; line-height: 1.6; color: #1b3d58;">
-                    <i class="bi bi-quote" style="opacity: 0.4; margin-right: 4px;"></i>
-                    Motivated and hardworking IT professional seeking a challenging role where I can leverage my technical expertise, 
-                    sharpen my skills, and contribute meaningfully to organizational success while advancing my career.
-                </p>
-
-                <div class="detail-line">
-                    <i class="bi bi-award-fill"></i> <span><strong>Diploma in Information Communication Technology</strong> · Dec 2024</span>
-                </div>
-                <div class="detail-line">
-                    <i class="bi bi-mortarboard-fill"></i> <span>Currently pursuing <strong>BSc in Applied Computer Science</strong> · Daystar University</span>
-                </div>
-                <div class="detail-line">
-                    <i class="bi bi-building"></i> <span>Daystar University</span>
-                </div>
-                <hr />
-
-                <!-- Work Experience -->
-                <div style="margin-top: 0.5rem;">
-                    <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem;">
-                        <i class="bi bi-briefcase-fill" style="font-size: 1.6rem; color: #1e6f9f; animation: float 3s infinite;"></i>
-                        <span style="font-weight: 600; font-size: 1rem;">work experience</span>
-                    </div>
-                    <div class="work-item" style="background: rgba(0, 40, 70, 0.03); border-radius: 1.2rem; padding: 0.8rem 1.2rem; border-left: 4px solid #1a6f9f;">
-                        <p style="font-weight: 600; margin-bottom: 0.1rem;">System Administrator (Intern)</p>
-                        <p style="font-size: 0.85rem; color: #1f4a66;"><i class="bi bi-calendar3"></i> May – Aug 2024 · Children of God Relief Institute</p>
-                        <ul style="font-size: 0.9rem; color: #1b3d58; padding-left: 1.2rem; margin-bottom: 0.3rem;">
-                            <li>Troubleshooting hardware & software issues</li>
-                            <li>Technical support & network resolution</li>
-                            <li>OS installation, database & server administration</li>
-                            <li>Network configuration</li>
-                        </ul>
-                    </div>
-                    <div class="work-item" style="margin-top: 0.4rem; background: rgba(0, 40, 70, 0.02); border-radius: 1rem; padding: 0.4rem 1rem; font-size: 0.85rem;">
-                        <i class="bi bi-building"></i> <strong>Current:</strong> Technical Support (Part-time) · Christ Burning Heart International Church
-                    </div>
-                </div>
-
-                <div style="margin-top: 0.8rem; display: flex; gap: 0.6rem; flex-wrap: wrap;">
-                    <span class="badge-outline"><i class="bi bi-phone" style="animation: shake 2s infinite;"></i> Web/Mobile</span>
-                    <span class="badge-outline"><i class="bi bi-database"></i> DB</span>
-                    <span class="badge-outline"><i class="bi bi-shield-lock-fill"></i> Security</span>
-                    <span class="badge-outline"><i class="bi bi-cloud-arrow-up-fill"></i> Cloud</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- RIGHT: Skills + References -->
-        <div class="col-md-6">
-            <div class="card-custom">
-                <div class="card-title">
-                    <i class="bi bi-gear-wide-connected"></i> core competencies
-                </div>
-                <ul class="skill-list">
-                    <li><i class="bi bi-code-slash"></i> Programming (Python, Java, C#)</li>
-                    <li><i class="bi bi-globe2"></i> Web · React, Node.js</li>
-                    <li><i class="bi bi-database-fill"></i> SQL / NoSQL</li>
-                    <li><i class="bi bi-wifi"></i> Network mgmt · Cisco</li>
-                    <li><i class="bi bi-shield-check"></i> Cyber Security essentials</li>
-                    <li><i class="bi bi-robot"></i> AI / IoT / Cloud</li>
-                    <li><i class="bi bi-tools"></i> Technical support</li>
-                    <li><i class="bi bi-people-fill"></i> Interpersonal & communication</li>
-                </ul>
-
-                <!-- Soft Skills -->
-                <div style="margin: 1rem 0 0.6rem 0; background: rgba(0, 60, 110, 0.03); border-radius: 1.5rem; padding: 0.6rem 1.2rem;">
-                    <p style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.2rem;">
-                        <i class="bi bi-star-fill" style="color: #f3b33d; animation: spinSlow 4s infinite;"></i>
-                        <span style="font-weight: 500;">Soft Skills:</span>
-                        <span style="background: rgba(0,0,0,0.03); padding: 0.1rem 0.8rem; border-radius: 20px; font-size: 0.8rem;">Communication</span>
-                        <span style="background: rgba(0,0,0,0.03); padding: 0.1rem 0.8rem; border-radius: 20px; font-size: 0.8rem;">Leadership</span>
-                        <span style="background: rgba(0,0,0,0.03); padding: 0.1rem 0.8rem; border-radius: 20px; font-size: 0.8rem;">Problem Solving</span>
-                        <span style="background: rgba(0,0,0,0.03); padding: 0.1rem 0.8rem; border-radius: 20px; font-size: 0.8rem;">Adaptability</span>
-                        <span style="background: rgba(0,0,0,0.03); padding: 0.1rem 0.8rem; border-radius: 20px; font-size: 0.8rem;">Team Collaboration</span>
-                    </p>
-                </div>
-
-                <!-- References -->
-                <div style="margin-top: 1.2rem;">
-                    <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem;">
-                        <i class="bi bi-person-lines-fill" style="font-size: 1.6rem; color: #1e6f9f; animation: float 3s infinite;"></i>
-                        <span style="font-weight: 600; font-size: 1rem;">references</span>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 0.4rem;">
-                        <div class="reference-item">
-                            <i class="bi bi-person-fill"></i> <strong>Dr. Joshua Okemwa</strong> · 0791908890
-                        </div>
-                        <div class="reference-item">
-                            <i class="bi bi-person-fill"></i> <strong>Prof. Edwin Ragira</strong> (HOD Computer Science) · 0712329618
-                        </div>
-                        <div class="reference-item">
-                            <i class="bi bi-person-fill"></i> <strong>Pastor Mubarak Liir</strong> · 0721771684
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Achievement badge -->
-                <div style="margin-top: 1.2rem; background: linear-gradient(135deg, #e0effa, #c5ddee); border-radius: 2rem; padding: 0.8rem 1.4rem; display: flex; align-items: center; flex-wrap: wrap; gap: 0.8rem; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.5);">
-                    <div style="display: flex; align-items: center; gap: 0.6rem;">
-                        <i class="bi bi-trophy-fill" style="color: #d48c2c; font-size: 1.8rem; animation: float 3s infinite;"></i>
-                        <i class="bi bi-award-fill" style="color: #1a6f9f; font-size: 1.8rem; animation: spinSlow 6s infinite;"></i>
-                    </div>
-                    <div>
-                        <span style="font-weight: 700; font-size: 1rem; color: #00385e;">
-                            <span class="gradient-text">ICT Diploma Graduate</span>
-                        </span>
-                        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.1rem;">
-                            <span style="background: rgba(255,255,240,0.6); border-radius: 40px; padding: 0.05rem 1rem; font-size: 0.8rem;">
-                                <span class="status-dot"></span> Actively seeking opportunities
-                            </span>
-                        </div>
-                    </div>
-                    <div style="margin-left: auto; font-size: 1.6rem; opacity: 0.6;">
-                        <i class="bi bi-graph-up-arrow" style="animation: pulse 2.2s infinite;"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="question">
+        <i class="fas fa-question-circle" style="margin-right: 12px; -webkit-text-fill-color: #b3415b;"></i>
+        Will you be my girlfriend?
     </div>
 
-    <!-- PROJECTS section -->
-    <div style="margin-top: 2.2rem;">
-        <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.2rem;">
-            <i class="bi bi-folder-fill" style="font-size: 2rem; color: #1a6f9f; animation: float 3s infinite;"></i>
-            <h3 style="font-weight: 600; color: #0a2a42; margin: 0;">featured projects</h3>
-            <span style="background: rgba(26, 111, 159, 0.1); padding: 0.1rem 1.2rem; border-radius: 40px; font-size: 0.8rem; color: #1a4a6b; animation: pulse 2s infinite;">
-                <i class="bi bi-code-slash"></i> live
-            </span>
-        </div>
-        <div class="project-grid">
-            <!-- Project 1: Growing Together Africa -->
-            <div class="project-card" data-url="https://growingtogether.africa">
-                <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;">
-                    <span class="project-icon"><i class="bi bi-tree-fill"></i></span>
-                    <div>
-                        <a href="https://growingtogether.africa" target="_blank" class="project-link">
-                            Growing Together Africa
-                            <i class="bi bi-box-arrow-up-right"></i>
-                        </a>
-                        <div class="project-desc">
-                            <i class="bi bi-globe-africa" style="color: #1a6f9f;"></i> NGO platform · South Sudan
-                        </div>
-                    </div>
-                    <span class="badge-project ms-auto"><i class="bi bi-check-circle-fill" style="color: #1a7f4a;"></i> active</span>
-                </div>
-                <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                    <span style="background: rgba(0,0,0,0.03); padding: 0.1rem 0.8rem; border-radius: 20px; font-size: 0.7rem;">community</span>
-                    <span style="background: rgba(0,0,0,0.03); padding: 0.1rem 0.8rem; border-radius: 20px; font-size: 0.7rem;">impact</span>
-                    <span style="background: rgba(0,0,0,0.03); padding: 0.1rem 0.8rem; border-radius: 20px; font-size: 0.7rem;">web platform</span>
-                </div>
-            </div>
-
-            <!-- Project 2: Movie Site -->
-            <div class="project-card" data-url="https://markanyar.github.io/movie/">
-                <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;">
-                    <span class="project-icon"><i class="bi bi-film"></i></span>
-                    <div>
-                        <a href="https://markanyar.github.io/movie/" target="_blank" class="project-link">
-                            Movie Discovery
-                            <i class="bi bi-box-arrow-up-right"></i>
-                        </a>
-                        <div class="project-desc">
-                            <i class="bi bi-github" style="color: #1a6f9f;"></i> GitHub Pages · interactive catalog
-                        </div>
-                    </div>
-                    <span class="badge-project ms-auto"><i class="bi bi-star-fill" style="color: #f3b33d;"></i> deployed</span>
-                </div>
-                <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                    <span style="background: rgba(0,0,0,0.03); padding: 0.1rem 0.8rem; border-radius: 20px; font-size: 0.7rem;">React</span>
-                    <span style="background: rgba(0,0,0,0.03); padding: 0.1rem 0.8rem; border-radius: 20px; font-size: 0.7rem;">API</span>
-                    <span style="background: rgba(0,0,0,0.03); padding: 0.1rem 0.8rem; border-radius: 20px; font-size: 0.7rem;">responsive</span>
-                </div>
-            </div>
-        </div>
-        <div style="text-align: right; font-size: 0.75rem; color: #5a7a94; margin-top: 0.4rem;">
-            <i class="bi bi-cursor-fill" style="animation: pulse 2s infinite;"></i> click card to visit project
-        </div>
+    <div class="buttons" id="buttonGroup">
+        <button class="btn btn-yes" id="yesBtn">
+            <i class="fas fa-check-circle"></i> Yes
+        </button>
+        <button class="btn btn-no no-move" id="noBtn">
+            <i class="fas fa-times-circle"></i> No
+        </button>
     </div>
 
-    <!-- footer -->
-    <div class="footer-note">
-        <span>
-            <i class="bi bi-cpu-fill"></i> 
-            <i class="bi bi-cloud-upload" style="animation: float 2.6s infinite;"></i>
-            <i class="bi bi-shield-lock" style="animation: shake 3s infinite;"></i>
-            <i class="bi bi-brain" style="animation: pulse 2.2s infinite;"></i>
-            <span style="margin-left: 0.5rem;">Emerging Tech · AI · IoT · Cyber</span>
-        </span>
-        <span>
-            <i class="bi bi-check-circle-fill" style="color: #1f7f4a;"></i> 
-            open for opportunities · 2026
-            <i class="bi bi-arrow-right-circle-fill" style="margin-left: 0.5rem; animation: pulse 1.5s infinite;"></i>
-        </span>
+    <!-- silent message area (always visible) -->
+    <div class="silent-area" id="silentMessage">
+        <i class="fas fa-comment-dots"></i> 
+        <span id="silentText">💬 a little message will appear here</span>
     </div>
 
-    <div style="font-size: 0.7rem; opacity: 0.25; margin-top: 0.4rem; text-align: center; letter-spacing: 0.5px;">
-        <i class="bi bi-mortarboard"></i> Diploma in ICT · Daystar University · ACS 
-        <i class="bi bi-code-square"></i> portfolio · Yai Mark Anyar
+    <div class="footnote">
+        <i class="fas fa-heart" style="color: #b33b56;"></i> 
+        for Nash with love 
+        <i class="fas fa-heart" style="color: #b33b56;"></i>
     </div>
 </div>
-
-<!-- Upload Toast Notification -->
-<div class="upload-toast" id="uploadToast">
-    <i class="bi bi-check-circle-fill"></i> Photo uploaded successfully
-</div>
-
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
-    // --- PERMANENT PHOTO UPLOAD (only one attempt, stored in localStorage) ---
-    const STORAGE_KEY = 'profilePhoto_permanent';
+    (function() {
+        // ---- DOM refs ----
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const silentSpan = document.getElementById('silentText');
 
-    // Check if photo already exists in localStorage
-    function loadPermanentPhoto() {
-        const savedPhoto = localStorage.getItem(STORAGE_KEY);
-        if (savedPhoto) {
-            const photo = document.getElementById('profilePhoto');
-            photo.src = savedPhoto;
-            photo.style.border = '4px solid #1a6f9f';
-            photo.style.boxShadow = '0 12px 35px rgba(26, 111, 159, 0.35)';
-            // Disable further uploads silently
-            document.getElementById('photoInput').disabled = true;
-            // Prevent click from opening file dialog
-            document.getElementById('profilePhoto').onclick = function(e) {
-                showToast('Photo is permanent — cannot be changed');
-                return false;
-            };
-        }
-    }
+        // WhatsApp link (with pre-filled message for "Yes")
+        const WHATSAPP_URL = 'https://wa.me/254119795490';
+        const YES_MESSAGE = 'We made it! 💞 Naomi said YES! 💞';
 
-    // Handle photo click — only allow if not locked
-    function handlePhotoClick(event) {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-            showToast('Photo is permanent — cannot be changed');
-            event.preventDefault();
-            return false;
-        }
-        // Otherwise, trigger file input
-        document.getElementById('photoInput').click();
-    }
-
-    // Load photo from file input
-    function loadPhoto(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-
-        // Check if already permanently stored
-        if (localStorage.getItem(STORAGE_KEY)) {
-            showToast('Photo already permanent — cannot change');
-            event.target.value = '';
-            return;
+        // ---- Helper: send silent message to WhatsApp (no redirect) ----
+        function sendSilentWhatsApp(text) {
+            // Build silent whatsapp url with pre-filled text (no automatic send, just opens chat)
+            // We use wa.me with text param — user still needs to press send, but it's 'silent' as in no popup/alert.
+            const silentUrl = `https://wa.me/254119795490?text=${encodeURIComponent(text)}`;
+            // Open in a new tab/window (user can decide to send or not)
+            window.open(silentUrl, '_blank');
         }
 
-        // Validate file size (max 2MB)
-        if (file.size > 2 * 1024 * 1024) {
-            showToast('File too large. Please select an image under 2MB.');
-            event.target.value = '';
-            return;
+        // ---- "Yes" handler ----
+        function handleYes() {
+            // 1. redirect to WhatsApp with "We made it" message
+            const urlWithMessage = `${WHATSAPP_URL}?text=${encodeURIComponent(YES_MESSAGE)}`;
+            window.location.href = urlWithMessage;
+
+            // 2. (optional) also show silent text locally, but redirect is immediate
+            // we still update silent text just in case (but redirect will happen)
+            silentSpan.textContent = '💖 We made it! 💖 (redirecting to WhatsApp...)';
         }
 
-        // Validate file type
-        if (!file.type.startsWith('image/')) {
-            showToast('Please select a valid image file.');
-            event.target.value = '';
-            return;
+        // ---- "No" handler ----
+        function handleNo() {
+            // 1. update local silent text
+            silentSpan.textContent = '😔 it was nice knowing you 😔';
+
+            // 2. send silent text to WhatsApp (no redirect, just opens chat)
+            const silentText = 'it was nice knowing you 😔 (Naomi said no)';
+            sendSilentWhatsApp(silentText);
+
+            // 3. optional: change button behavior / visual feedback
+            // disable no button to avoid spam, but keep yes active? 
+            // we also make no button less tempting
+            noBtn.disabled = true;
+            noBtn.style.opacity = '0.6';
+            noBtn.style.transform = 'scale(0.9)';
+            noBtn.innerHTML = '<i class="fas fa-heart-broken"></i> No...';
+
+            // 4. Let the user know we sent silent message (but we already updated)
+            // Also we can change the question text to reflect the answer
+            const questionEl = document.querySelector('.question');
+            if (questionEl) {
+                questionEl.innerHTML = '<i class="fas fa-heart-broken" style="margin-right: 12px; -webkit-text-fill-color: #b33b56;"></i> it was nice knowing you';
+            }
+
+            // (optional) disable yes button? no, keep it functional if she changes mind? but we keep it.
+            // but to avoid confusion, we also change yes button text 
+            yesBtn.innerHTML = '<i class="fas fa-undo-alt"></i> Change mind?';
+            // yesBtn still works as normal (redirects to whatsapp with "We made it" if she clicks)
+            // but we want to be clear: we'll keep it as an "escape" if she clicks yes anyway.
+            // also we can add a tiny note: 
+            // but we don't override the yes handler, it's still functional
         }
 
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            const dataUrl = e.target.result;
-            // Save to localStorage permanently
-            localStorage.setItem(STORAGE_KEY, dataUrl);
-            // Update UI
-            const photo = document.getElementById('profilePhoto');
-            photo.src = dataUrl;
-            photo.style.border = '4px solid #1a6f9f';
-            photo.style.boxShadow = '0 12px 35px rgba(26, 111, 159, 0.35)';
-            document.getElementById('photoInput').disabled = true;
-            // Disable click handler
-            document.getElementById('profilePhoto').onclick = function(e) {
-                showToast('Photo is permanent — cannot be changed');
-                return false;
-            };
-            showToast('Photo uploaded successfully (permanent)');
-        };
-        reader.readAsDataURL(file);
-        event.target.value = '';
-    }
+        // ---- "No" button evasion (fun interactive) ----
+        function evadeNoButton() {
+            // If No button is not disabled, make it jump away playfully
+            if (noBtn.disabled) return;
 
-    // Toast notification
-    function showToast(message) {
-        const toast = document.getElementById('uploadToast');
-        toast.innerHTML = `<i class="bi bi-info-circle-fill"></i> ${message}`;
-        toast.classList.add('show');
-        clearTimeout(toast._timeout);
-        toast._timeout = setTimeout(() => {
-            toast.classList.remove('show');
-        }, 3500);
-    }
+            const cardRect = document.getElementById('mainCard').getBoundingClientRect();
+            const noRect = noBtn.getBoundingClientRect();
+            
+            // get current position relative to card
+            const cardStyle = window.getComputedStyle(document.getElementById('mainCard'));
+            const cardPaddingLeft = parseFloat(cardStyle.paddingLeft) || 0;
+            const cardPaddingTop = parseFloat(cardStyle.paddingTop) || 0;
 
-    // --- Project card ripple + navigation ---
-    document.querySelectorAll('.project-card').forEach(card => {
-        card.addEventListener('click', function(e) {
-            if (e.target.closest('a')) return;
-            // Ripple
-            const ripple = document.createElement('span');
-            ripple.classList.add('ripple-effect');
-            const rect = this.getBoundingClientRect();
-            const size = Math.max(rect.width, rect.height);
-            ripple.style.width = ripple.style.height = size + 'px';
-            ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
-            ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
-            this.appendChild(ripple);
-            setTimeout(() => { ripple.remove(); }, 700);
-            // Flash
-            this.classList.add('click-flash');
-            setTimeout(() => { this.classList.remove('click-flash'); }, 300);
-            // Scale
-            this.style.transform = 'scale(0.95)';
-            setTimeout(() => { this.style.transform = ''; }, 150);
-            // Navigate
-            const url = this.dataset.url;
-            if (url) {
-                setTimeout(() => { window.open(url, '_blank'); }, 200);
+            // We'll move within the buttons container, not outside card
+            const btnGroup = document.getElementById('buttonGroup');
+            const groupRect = btnGroup.getBoundingClientRect();
+            
+            // relative to group
+            const noX = noRect.left - groupRect.left;
+            const noY = noRect.top - groupRect.top;
+
+            // random offset within group (keep inside)
+            const maxOffsetX = groupRect.width - noRect.width - 10;
+            const maxOffsetY = groupRect.height - noRect.height - 10;
+
+            // but we want to avoid overlapping too much with yes button
+            let newX = Math.min(Math.max(0, noX + (Math.random() * 60 - 30)), maxOffsetX);
+            let newY = Math.min(Math.max(0, noY + (Math.random() * 60 - 30)), maxOffsetY);
+            
+            // Clamp to avoid going out of group
+            newX = Math.min(Math.max(0, newX), maxOffsetX);
+            newY = Math.min(Math.max(0, newY), maxOffsetY);
+
+            // Apply transform using relative positioning (we use margin or transform)
+            // we use transform: translate to keep it in flow but move
+            noBtn.style.transform = `translate(${newX - noX}px, ${newY - noY}px)`;
+            // also add a little rotation for fun
+            noBtn.style.transform += ` rotate(${Math.random() * 8 - 4}deg)`;
+        }
+
+        // ---- attach events ----
+        yesBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            // if no button is disabled (meaning she already clicked No), we still can say "change mind?"
+            // but we respect the Yes flow. We also update silent text (but redirect will happen)
+            silentSpan.textContent = '💖 We made it! 💖 (sending you to WhatsApp...)';
+            handleYes();
+        });
+
+        // No button: click -> handleNo
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            // if already disabled, do nothing (but we can still allow a second click? no)
+            if (noBtn.disabled) return;
+            handleNo();
+        });
+
+        // No button: hover / mouse enter -> evade (fun)
+        noBtn.addEventListener('mouseenter', function(e) {
+            if (!noBtn.disabled) {
+                evadeNoButton();
             }
         });
-    });
 
-    // --- Skill hover effects ---
-    document.querySelectorAll('.skill-list li').forEach((item, index) => {
-        item.style.animationDelay = (0.05 * index) + 's';
-        item.addEventListener('mouseenter', function() {
-            this.style.transform = 'scale(1.08)';
-            this.style.background = 'rgba(26, 111, 159, 0.15)';
+        // also on touch devices: touchstart -> evade
+        noBtn.addEventListener('touchstart', function(e) {
+            if (!noBtn.disabled) {
+                evadeNoButton();
+                // prevent default to avoid immediate click if we want to keep it playful
+                e.preventDefault();
+            }
         });
-        item.addEventListener('mouseleave', function() {
-            this.style.transform = 'scale(1)';
-            this.style.background = 'rgba(26, 74, 107, 0.07)';
-        });
-    });
 
-    // --- Click effects for badges ---
-    document.querySelectorAll('.badge-outline, .reference-item, .work-item').forEach(el => {
-        el.addEventListener('click', function(e) {
-            this.style.transform = 'scale(0.95)';
-            setTimeout(() => { this.style.transform = ''; }, 150);
-        });
-    });
+        // Additional: if user clicks "Yes" after No, we want to be graceful.
+        // we already have yesBtn handler, but we also update silent text if no was clicked before
+        // but we keep it.
 
-    // --- Load permanent photo on page load ---
-    loadPermanentPhoto();
+        // initialize silent message
+        silentSpan.textContent = '💬 if you say no, i\'ll send a silent message 💬';
+
+        // Also add a tiny extra: if yes is clicked, we also update silent text (but redirect is instant)
+        // But we already handle inside handleYes.
+        // For demonstration, we keep the silent text as instruction.
+        console.log('💖 Naomi, the choice is yours! 💖');
+    })();
 </script>
+
+<!-- small note: the "silent text" is sent via wa.me link opening in new tab, 
+     it's not automated but it's a "silent" way to notify without redirecting the main page.
+     Also if she clicks yes, we redirect to WhatsApp with "We made it!" pre-filled. -->
 </body>
 </html>
