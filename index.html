@@ -227,7 +227,7 @@
         <div class="avatar">
             <i class="fas fa-heart" style="font-size: 3.8rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));"></i>
         </div>
-        <h1>Naomi <span style="font-weight: 300; font-size: 2rem;">✨</span></h1>
+        <h1>(Nash)Naomi <span style="font-weight: 300; font-size: 2rem;">✨</span></h1>
         <span class="sub"><i class="fas fa-crown" style="margin-right: 6px;"></i> my favourite person</span>
     </div>
 
@@ -284,9 +284,6 @@
             const urlWithMessage = `${WHATSAPP_URL}?text=${encodeURIComponent(YES_MESSAGE)}`;
             window.location.href = urlWithMessage;
 
-            // 2. (optional) also show silent text locally, but redirect is immediate
-            // we still update silent text just in case (but redirect will happen)
-            silentSpan.textContent = '💖 We made it! 💖 (redirecting to WhatsApp...)';
         }
 
         // ---- "No" handler ----
